@@ -68,7 +68,7 @@ Sign In is in the sidebar footer and in Settings. Type a handle, then either:
 
 `AttodoAtproto` does the rest. It resolves the handle, runs OAuth, keeps the session in the Keychain, and refreshes it. It also finds your personal space, making it the first time, and the shared spaces you've joined, then syncs them all. If your server ends the session, the footer says so and offers to sign in again, and your changes wait until you do.
 
-Ortodos is an OAuth client whose ID is `https://orta.io/ortodos/oauth-client-metadata.json`. Your server fetches that file to learn about Ortodos, so it has to be hosted there. `oauth-client-metadata.json` in this folder is the file to host. It comes from `AppModel.client.metadataJSON(clientName: "Ortodos")`: regenerate it if the client or its scope changes.
+Ortodos is an OAuth client whose ID is `https://orta.io/ortodos/oauth-client-metadata.json`. Your server fetches that file to learn about Ortodos. It's `oauth-client-metadata.json` in this repository, which GitHub Pages serves at that URL, so pushing to `main` updates it. It comes from `AppModel.client.metadataJSON(clientName: "Ortodos")`: regenerate it if the client or its scope changes.
 
 ### Signing in without the hosted file
 

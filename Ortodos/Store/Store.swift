@@ -66,8 +66,25 @@ final class Store {
 
     private(set) var isSyncing = false
     private(set) var lastSynced: Date?
-    /// The last problem with each space.
+    /// The last problem with each space, by its ref, and with finding the
+    /// account's spaces, as `"spaces"`.
     private(set) var problems: [String: String] = [:]
+    /// The sync status popover, from clicking the sidebar's footer.
+    var syncStatusShown = false
+
+    /// The problems, labelled by where they happened: finding the lists
+    /// first, then each list.
+    var labelledProblems: [(place: String, message: String)] {
+        problems
+            .map { key, message in
+                let place = key == "spaces" ? "Finding your lists"
+                    : info(key)?.kind == .personal ? "Your to-dos"
+                    : title(of: .space(key))
+                return (key == "spaces" ? 0 : 1, place, message)
+            }
+            .sorted { ($0.0, $0.1) < ($1.0, $1.1) }
+            .map { ($0.1, $0.2) }
+    }
     /// The last edit the engine refused, for an alert.
     var refused: String?
 

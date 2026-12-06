@@ -13,6 +13,7 @@ import Foundation
 /// `-new YES`: a new to-do's card, `-type text` to fill in its title, `-close YES` to close it
 /// `-when YES`: the When popover
 /// `-find text`: Quick Find, searching for `text`
+/// `-syncStatus YES`: the sync status popover
 /// `-appearance dark` or `light`
 enum DebugLaunch {
     static func apply(to store: Store) {
@@ -45,6 +46,7 @@ enum DebugLaunch {
             store.findQuery = query
             store.quickFindShown = true
         }
+        if args.bool(forKey: "syncStatus") { store.syncStatusShown = true }
     }
 }
 #endif

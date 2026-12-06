@@ -99,16 +99,34 @@ private struct SyncFooter: View {
     @State private var signingIn = false
 
     var body: some View {
+        @Bindable var store = store
         HStack(spacing: 7) {
-            icon
-            VStack(alignment: .leading, spacing: 0) {
-                Text(headline).font(.system(size: 11.5, weight: .medium))
-                if let detail {
-                    Text(detail).font(.system(size: 10.5)).foregroundStyle(.secondary)
+            // The status, which opens the popover with all of it.
+            Button {
+                store.syncStatusShown.toggle()
+            } label: {
+                HStack(spacing: 7) {
+                    icon
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text(headline).font(.system(size: 11.5, weight: .medium))
+                        if let detail {
+                            Text(detail).font(.system(size: 10.5)).foregroundStyle(.secondary)
+                        }
+                    }
+                    .lineLimit(1)
+                    Spacer(minLength: 0)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .help(problems.map { "\($0)\n\nClick for details" } ?? "Sync status")
+            .popover(isPresented: $store.syncStatusShown, arrowEdge: .top) {
+                SyncStatus {
+                    store.syncStatusShown = false
+                    // After the popover has gone, or the sheet won't show.
+                    Task { @MainActor in signingIn = true }
                 }
             }
-            .lineLimit(1)
-            Spacer()
             if model.session == nil || model.sessionEnded, !store.backend.isDemo {
                 Button(model.sessionEnded ? "Sign In Again" : "Sign In") { signingIn = true }
                     .buttonStyle(.borderless)
@@ -129,7 +147,6 @@ private struct SyncFooter: View {
         .foregroundStyle(.secondary)
         .padding(.horizontal, 14)
         .padding(.vertical, 9)
-        .help(problems ?? "")
         .sheet(isPresented: $signingIn) { SignInView() }
     }
 

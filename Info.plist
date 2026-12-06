@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyLists-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Where signing in comes back to, from a browser other than the sign-in
+	     sheet: the redirect URI io.orta:/ortodos/oauth, in
+	     oauth-client-metadata.json. -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>io.orta.ortodos</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>io.orta</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>

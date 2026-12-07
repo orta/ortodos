@@ -2,17 +2,11 @@
 
 A native Mac to-do app in the style of Things 3, built on [attodo](https://github.com/orta/todos.at): the open to-do format on atproto. Sign in with an atproto account, such as a Bluesky one, and your to-dos sync through it.
 
-Ortodos uses the attodo Swift package's two libraries: `Attodo`, the sync engine, and `AttodoAtproto`, which signs in and syncs over atproto. Until the release with `AttodoAtproto` is out, the project uses a local checkout of the package, at `../todos.at/swift`. Once it is, switch the package reference back to [`orta/attodo-swift`](https://github.com/orta/attodo-swift).
+Ortodos uses attodo's Swift package, [`orta/attodo-swift`](https://github.com/orta/attodo-swift), and its two libraries: `Attodo`, the sync engine, and `AttodoAtproto`, which signs in and syncs over atproto. The package comes with the engine already built, so Ortodos needs no Rust and no checkout of todos.at.
 
 ## Run it
 
-Check out todos.at next to this folder and build the engine once, which needs Rust:
-
-```sh
-../todos.at/swift/build-xcframework.sh
-```
-
-Then open `Ortodos.xcodeproj` in Xcode 26 and run. Or, from the terminal:
+Open `Ortodos.xcodeproj` in Xcode 26 and run. Xcode fetches the attodo package the first time, as it would any Swift package. Or, from the terminal:
 
 ```sh
 xcodebuild -project Ortodos.xcodeproj -scheme Ortodos -derivedDataPath build/DerivedData build
@@ -20,6 +14,22 @@ open build/DerivedData/Build/Products/Debug/Ortodos.app
 ```
 
 It needs macOS 14 or later.
+
+Builds are signed with Puzzmo's Developer ID, team `D42P65B227`. With a stable signature, macOS sees each build as the same app, so it doesn't ask for your password before Ortodos can read the session it saved in the Keychain. Without that certificate, choose your own team in the target's Signing & Capabilities, or sign ad hoc and expect the password prompt after each rebuild:
+
+```sh
+xcodebuild -project Ortodos.xcodeproj -scheme Ortodos -derivedDataPath build/DerivedData build CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM=
+```
+
+### Changing attodo at the same time
+
+To work on attodo and Ortodos together, build the engine in a todos.at checkout, which needs Rust:
+
+```sh
+../todos.at/swift/build-xcframework.sh
+```
+
+Then, in the project's Package Dependencies, remove `attodo-swift` and add the checkout's `swift` folder with Add Local…. Switch back before committing.
 
 ### The demo
 
@@ -82,9 +92,7 @@ A device belongs to one DID, so signing in can't simply take over the local to-d
 
 ## What's missing, and why
 
-**Signing with a team.** Ortodos is signed ad hoc, so each build is a different app to the Keychain. After a rebuild, macOS may ask for your password before Ortodos can read the session it saved. A build signed with a team ID doesn't ask.
-
-**What the engine can't edit yet.** `attodo-swift` 0.2 can add a to-do and change its title, notes, done state, When and Trash state. It can't create areas, projects, headings, tags or checklists. It can't set a deadline or a specific date, and it can't reorder to-dos or move them between lists. Ortodos shows projects and deadlines made by other apps, but can't make them. These need new methods in `rust/attodo-ffi` and the Swift wrapper first.
+**What the engine can't edit yet.** `attodo-swift` 0.3 can add a to-do and change its title, notes, done state, When and Trash state. It can't create areas, projects, headings, tags or checklists. It can't set a deadline or a specific date, and it can't reorder to-dos or move them between lists. Ortodos shows projects and deadlines made by other apps, but can't make them. These need new methods in `rust/attodo-ffi` and the Swift wrapper first.
 
 ## How it's built
 

@@ -1,0 +1,15 @@
+{
+  "originHash" : "1ad4426f7bea2cb5b915eb16bc71bc3643a043cbfee014d112184b9c0eff11ff",
+  "pins" : [
+    {
+      "identity" : "attodo-swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/orta/attodo-swift",
+      "state" : {
+        "revision" : "e0dc10a60183e0e6fc07b5046e3c4d8a8be4a49e",
+        "version" : "0.3.0"
+      }
+    }
+  ],
+  "version" : 3
+}

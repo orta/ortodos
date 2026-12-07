@@ -1,6 +1,10 @@
 # Ortodos
 
-A native Mac to-do app built on [attodo](https://github.com/orta/todos.at): the open to-do format on atproto. Sign in with an atproto account, such as a Bluesky one, and your to-dos sync through it.
+A simple native Mac to-do app built on [attodo](https://github.com/orta/todos.at): the open to-do format on atproto. Sign in with an atproto account, such as a Bluesky one, and your to-dos sync through it.
+
+![The Ortodos window, showing the Logbook: to-dos grouped under Today, Yesterday and Earlier, with the sidebar's lists on the left](docs/screenshot.png)
+
+Built as a reference native Mac app.
 
 Ortodos uses attodo's Swift package, [`orta/attodo-swift`](https://github.com/orta/attodo-swift), and its two libraries: `Attodo`, the sync engine, and `AttodoAtproto`, which signs in and syncs over atproto. The package comes with the engine already built, so Ortodos needs no Rust and no checkout of todos.at.
 

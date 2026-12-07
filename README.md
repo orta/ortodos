@@ -1,6 +1,6 @@
 # Ortodos
 
-A native Mac to-do app in the style of Things 3, built on [attodo](https://github.com/orta/todos.at): the open to-do format on atproto. Sign in with an atproto account, such as a Bluesky one, and your to-dos sync through it.
+A native Mac to-do app built on [attodo](https://github.com/orta/todos.at): the open to-do format on atproto. Sign in with an atproto account, such as a Bluesky one, and your to-dos sync through it.
 
 Ortodos uses attodo's Swift package, [`orta/attodo-swift`](https://github.com/orta/attodo-swift), and its two libraries: `Attodo`, the sync engine, and `AttodoAtproto`, which signs in and syncs over atproto. The package comes with the engine already built, so Ortodos needs no Rust and no checkout of todos.at.
 
@@ -41,15 +41,15 @@ The demo runs on the engine's in-memory network (`SimNetwork`). A simulated frie
 
 ## What's there
 
-| Things 3 | Ortodos |
+| | |
 | --- | --- |
-| Inbox, Today (with This Evening), Upcoming, Anytime, Someday, Logbook, Trash | All of them, from the engine's lists (SPEC §6) |
-| Areas | Shared lists: the attodo spaces you share with an Atmosphere Group |
-| Upcoming grouped by day, Logbook by date | Yes |
-| Completed to-dos stay put for a moment | Yes, then they move to the Logbook |
-| Double-click to open a to-do as a card | Title, notes, When, Trash. Return or Esc closes it |
+| Lists | Inbox, Today (with This Evening), Upcoming, Anytime, Someday, Logbook and Trash, from the engine's lists (SPEC §6) |
+| Shared lists | The attodo spaces you share with an Atmosphere Group |
+| Grouping | Upcoming by day, the Logbook by date |
+| Completing | A completed to-do stays put for a moment, then moves to the Logbook |
+| Cards | Double-click a to-do to open it as a card: title, notes, When, Trash. Return or Esc closes it |
 | The When popover | Today, This Evening, Tomorrow, Anytime, Someday, Inbox |
-| Drag to-dos onto a list in the sidebar | Today, Upcoming, Anytime, Someday, Inbox, Logbook (completes), Trash |
+| Drag and drop | Drag to-dos onto a list in the sidebar: Today, Upcoming, Anytime, Someday, Inbox, Logbook (completes), Trash |
 | Quick Find | ⌘F, across lists and to-dos |
 | Undo | Complete, When, Trash, title and notes |
 | Dark mode | Yes |

@@ -71,7 +71,8 @@ struct ListSection: Identifiable {
     var rows: [Row]
 }
 
-/// Splits a list's rows into the sections Things-style lists show.
+/// Splits a list's rows into sections: This Evening, Upcoming's days, the
+/// Logbook's dates, and projects and shared lists by name.
 func sections(of list: ListID, rows: [Row], today: String) -> [ListSection] {
     switch list {
     case .today:

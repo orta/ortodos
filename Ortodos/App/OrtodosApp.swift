@@ -51,7 +51,7 @@ struct OrtodosCommands: Commands {
                 .keyboardShortcut("s", modifiers: [.command, .control])
                 .disabled(store?.canSync != true)
         }
-        // Things' shortcuts take ⌘E and friends: the text Find menu goes.
+        // The When shortcuts take ⌘E and friends: the text Find menu goes.
         CommandGroup(replacing: .textEditing) {}
 
         CommandMenu("Items") {

@@ -1,7 +1,7 @@
 import Attodo
 import SwiftUI
 
-/// A to-do opened as a card, Things-style: title, notes, and when. Changes
+/// A to-do opened as a card: title, notes, and when. Changes
 /// are saved as the card closes. With a draft, closing it with a title makes
 /// the to-do.
 struct TodoEditor: View {

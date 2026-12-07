@@ -92,7 +92,7 @@ extension When {
         }
     }
 
-    /// The key that schedules it, with ⌘, as Things has it.
+    /// The key that schedules it, with ⌘.
     var shortcut: KeyEquivalent? {
         switch self {
         case .today: "t"
